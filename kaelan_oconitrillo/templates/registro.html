@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+<div class="tarjeta-login">
+
+    <div class="encabezado">
+        <div class="avatar">
+            <i data-lucide="user-plus"></i>
+        </div>
+        <h1>Crear cuenta</h1>
+    </div>
+
+    <form method="POST" novalidate>
+
+        <div class="contenedor-input">
+            <i data-lucide="mail" class="icono"></i>
+            <input type="email" name="correo" placeholder="Ingrese su correo electrónico:">
+        </div>
+
+        <div class="contenedor-input">
+            <i data-lucide="lock" class="icono"></i>
+            <input type="password" name="contrasena" placeholder="Ingrese su contraseña:">
+        </div>
+
+        <button type="submit" class="btn-ingresar">
+            Crear cuenta
+        </button>
+        
+        <div class="contenido-pie">
+            <a href="{{ url_for('login') }}" class="enlace-azul">
+                ¿Ya tienes cuenta?
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+ // Inicializacion obligatoria para que la libreria Lucide renderice los iconos en el DOM
+    lucide.createIcons();
+</script>
+
+<script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
+
+{% if mensaje %}
+<script>
+    //  Llama a la funcion global alertaRegistro declarada dentro de archivo alertas.js
+    // El filtro safe es fundamenta  detiene el escape automatico de HTML de Flask, permitiendo tildes o caracteres 
+    alertaRegistro("{{ mensaje|safe }}", "{{ url_for('login') }}");
+</script>
+{% endif %}
+
+</body>
+</html>

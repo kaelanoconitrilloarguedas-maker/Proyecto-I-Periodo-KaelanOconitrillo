@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Contactos - Inicio</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pagina_principal.css') }}">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+
+<body>
+
+<div class="diseno-app">
+
+    <aside class="barra-lateral">
+        <div class="barra-superior">
+            <div class="marca-app">
+                <span class="material-symbols-outlined logo">group</span>
+                <div class="nombre-marca">
+                    <strong>Gestor de</strong><br>contactos
+                </div>
+            </div>
+
+            <nav class="menu-navegacion">
+                <a href="{{ url_for('principal') }}" class="opcion-menu activa">
+                    <span class="material-symbols-outlined">home</span>Inicio
+                </a>
+                <a href="{{ url_for('reportes') }}" class="opcion-menu">
+                    <span class="material-symbols-outlined">description</span>Reportes
+                </a>
+            </nav>
+        </div>
+
+        <div class="barra-inferior">
+            <div class="perfil-usuario">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span class="nombre-usuario">Kaelan Oconitrillo</span>
+            </div>
+            <a href="/login" class="enlace-salir">
+                <span class="material-symbols-outlined">logout</span>Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <main class="contenido-principal">
+        <div class="envoltura-contenido">
+
+            <header class="encabezado-principal">
+                <div class="grupo-titulo">
+                    <h1>Contactos</h1>
+                    <p class="subtitulo">Administra y organiza tus contactos</p>
+                </div>
+                <a href="{{ url_for('agregar_contacto') }}" class="btn-nuevo-contacto">+ Nuevo contacto</a>
+            </header>
+
+          <div class="contenedor-barra-busqueda" style="display: flex; align-items: center; gap: 10px; background: white; padding: 5px 15px; border-radius: 8px;">
+
+                <form method="GET" action="{{ url_for('principal') }}" style="display: flex; align-items: center; width: 100%; gap: 10px;">
+
+                    <span class="material-symbols-outlined icono-busqueda">search</span>
+
+                    <input type="text" name="buscar" id="buscador" placeholder="Buscar contactos por nombre o grupo..." value="{{ request.args.get('buscar', '') }}" style="border: none; outline: none; width: 100%; padding: 8px 0;">
+
+                    <button type="submit" style="padding: 6px 12px; background-color: #0b57d0; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;">
+                        Buscar
+                    </button>
+                    {% if request.args.get('buscar') %}
+                    <a href="{{ url_for('principal') }}" style="padding: 6px 12px; background-color: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center;">
+                        Limpiar
+                    </a>
+                    {% endif %}
+                </form>
+            </div>
+
+            <div class="tarjeta-contactos">
+
+                {% if contactos_filtrados|length > 0 %}
+                <table class="tabla-contactos">
+                    <thead>
+                        <tr>
+                            <th>Contacto</th>
+                            <th>Teléfono</th>
+                            <th>Grupo / Tipo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-contactos-cuerpo">
+                        {% for c in contactos_filtrados %}
+                        <tr class="fila-contacto">
+                            <td>
+                                <div class="info-contacto">
+                                    <div class="avatar avatar-{{ loop.index % 6 }}">{{ c.nombre[0] }}</div>
+                                    <div class="texto-contacto">
+                                        <span class="nombre-completo">{{ c.nombre }}</span>
+                                        <span class="direccion-correo">{{ c.correo }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="numero-telefono">{{ c.telefono }}</td>
+                            <td class="text-center">
+                                {% if c.grupo %}
+                                <span class="etiqueta-grupo">{{ c.grupo }}</span>
+                                {% else %}
+                                <span>Sin grupo</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <div class="grupo-acciones">
+                                    <button onclick="mostrarInfo('{{ c.id }}')" class="btn-accion info">
+                                        <span class="material-symbols-outlined">info</span>
+                                    </button>
+                                    <button class="btn-accion favorito {% if c.favorito %}active{% endif %}" data-id="{{ c.id }}" onclick="toggleFavorite(this)">
+                                        <span class="material-symbols-outlined">star</span>
+                                    </button>
+                                    <a href="/editar/{{ c.id }}" class="btn-accion editar">
+                                        <span class="material-symbols-outlined">edit</span>
+                                    </a>
+                                    <button onclick="abrirModalEliminar('{{ c.id }}')" class="btn-accion eliminar">
+                                        <span class="material-symbols-outlined">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                {% else %}
+                <div id="sin-resultados" style="padding: 30px; text-align: center; color: #999;">
+                    <span class="material-symbols-outlined" style="font-size: 40px;">search_off</span>
+                    <p style="margin-top: 10px;">No se encontraron contactos</p>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+<div id="modal-confirmar-eliminar" class="modal-fondo">
+    <div class="modal-tarjeta">
+        <h3>¿Eliminar contacto?</h3>
+        <p>Esta acción no puede ser revertida.</p>
+        <div class="modal-botones">
+            <button type="button" onclick="cerrarModalEliminar()" class="btn-secundario">Cancelar</button>
+            <button type="button" id="btn-confirmar-borrar-ejecutar">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/pagina_principal.js') }}"></script>
+
+</body>
+</html>

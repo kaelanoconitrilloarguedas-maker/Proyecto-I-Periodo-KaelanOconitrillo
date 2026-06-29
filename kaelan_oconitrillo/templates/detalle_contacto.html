@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de {{ c.nombre }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pagina_principal.css') }}">
+</head>
+<body>
+
+<div class="tarjeta-detalle">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h1 style="font-size: 24px; color: #202124; margin: 0;">{{ c.nombre }}</h1>
+        <a href="/principal" style="color: #1a73e8; text-decoration: none; font-weight: 500;">Volver</a>
+    </div>
+
+    <div style="margin-bottom: 15px;"><strong>Teléfono:</strong> {{ c.telefono }}</div>
+    <div style="margin-bottom: 15px;"><strong>Correo:</strong> {{ c.correo }}</div>
+    <div style="margin-bottom: 15px;"><strong>Descripción:</strong> {{ c.descripcion or 'N/A' }}</div>
+    <div style="margin-bottom: 15px;"><strong>Tipo:</strong> {{ c.grupo }}</div>
+    <div style="margin-bottom: 15px;"><strong>Estado:</strong> {{ 'Conectado' if c.conectado else 'Desconectado' }}</div>
+
+    <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center;">
+        <a href="/editar/{{ c.id }}" class="btn-relleno btn-azul">Editar</a>
+        <button onclick="abrirModalEliminar('{{ c.id }}')" class="btn-relleno btn-rojo">Eliminar</button>
+    </div>
+</div>
+<div id="modal-confirmar-eliminar" class="modal-fondo">
+    <div class="modal-tarjeta">
+        <h3>¿Eliminar contacto?</h3>
+        <p>Esta acción no puede ser revertida.</p>
+        <div class="modal-botones">
+            <button type="button" onclick="cerrarModalEliminar()" class="btn-secundario">Cancelar</button>
+            <button type="button" id="btn-confirmar-borrar-ejecutar" class="btn-relleno btn-rojo">Eliminar</button>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/fun.js') }}"></script>
+</body>
+</html>

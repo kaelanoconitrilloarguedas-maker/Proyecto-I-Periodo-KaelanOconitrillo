@@ -1,0 +1,142 @@
+/* carga la fuente Inter desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* reseteo base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* centra la tarjeta en la pantalla */
+body {
+    background-color: #f0f2f5;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* tarjeta blanca del login */
+.tarjeta-login {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 50px;
+    border-radius: 20px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* circulo con el icono de usuario */
+.avatar {
+    width: 85px;
+    height: 85px;
+    border: 1.5px solid #3b82f6;
+    border-radius: 50%;
+    background-color: #f0f7ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+}
+
+.avatar i {
+    color: #2563eb;
+    font-size: 35px;
+}
+
+h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* cada campo con su icono adentro a la izquierda */
+.contenedor-input {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.contenedor-input .icono {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+input {
+    width: 100%;
+    padding: 16px 16px 16px 52px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background-color: #f9fafb;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+/* borde azul cuando el usuario hace clic en un campo */
+input:focus {
+    border-color: #3b82f6;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.contenedor-enlaces {
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 35px;
+}
+
+.enlace-azul {
+    color: #3b82f6;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.enlace-azul:hover {
+    text-decoration: underline;
+    color: #2563eb;
+}
+
+/* boton principal para entrar */
+.btn-ingresar {
+    width: 100%;
+    padding: 14px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    transition: all 0.2s;
+    margin-top: 7%;
+    margin-bottom: 26px;
+}
+
+/*efecto al pasar el mouse */
+.btn-ingresar:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+}
+
+.contenido-pie {
+    margin-top: 30px;
+    text-align: center;
+}

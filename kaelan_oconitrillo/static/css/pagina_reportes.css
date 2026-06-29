@@ -1,0 +1,225 @@
+/* reseteo base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f6f8fa;
+    overflow-x: hidden;
+}
+
+/* divide la pantalla en sidebar y contenido */
+.app-layout {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* sidebar fijo a la izquierda */
+.sidebar {
+    width: 240px;
+    background: white;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand { padding: 30px 20px; display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 40px; color: #1a73e8; }
+
+.menu-item {
+    display: flex; align-items: center; gap: 15px;
+    padding: 12px 20px; text-decoration: none; color: #555;
+}
+
+/* resalta la pagina activa en el menu */
+.menu-item.active {
+    background: #e8f0fe; color: #1a73e8;
+    border-radius: 0 25px 25px 0; margin-right: 10px;
+}
+
+/* area principal donde se muestra el contenido */
+.main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 3vw;
+}
+
+.content-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.main-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px;
+}
+
+.btn-new-contact {
+    background: #1a73e8; color: white; padding: 10px 20px;
+    border-radius: 8px; text-decoration: none; font-weight: bold;
+}
+
+/* barra de busqueda con icono adentro */
+.search-bar-container {
+    background: white; border: 1px solid #ccc;
+    padding: 10px; border-radius: 8px;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-bar-container input { border: none; outline: none; width: 100%; }
+
+/* tabla de contactos */
+.contacts-card {
+    background: white; border: 1px solid #e0e0e0;
+    border-radius: 12px; overflow: hidden;
+}
+
+.contacts-table { width: 100%; border-collapse: collapse; }
+.contacts-table th { text-align: left; padding: 15px; background: #fafafa; color: #666; }
+.contacts-table td { padding: 15px; border-top: 1px solid #f0f0f0; }
+
+.contact-info { display: flex; align-items: center; gap: 12px; }
+
+/* circulo de color con la inicial del contacto */
+.avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: bold;
+}
+.blue { background: #4285f4; }
+
+.full-name { display: block; font-weight: bold; }
+.email-address { font-size: 13px; color: #777; text-decoration: underline; }
+
+.info-badge {
+    background: #1a73e8; color: white; border-radius: 6px;
+    width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* botones de accion por fila */
+.action-group { display: flex; gap: 5px; justify-content: center; }
+.action-btn {
+    border: 1px solid #ddd; padding: 4px; border-radius: 4px;
+    background: white; cursor: pointer; color: inherit; text-decoration: none;
+}
+
+.text-center { text-align: center; }
+
+/* parte de abajo del sidebar con perfil y cerrar sesion */
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
+    margin-top: auto;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #444;
+}
+
+.username {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: #d93025;
+    font-size: 14px;
+}
+
+/* grid de tarjetas de estadisticas */
+.reportes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.tarjeta-estadistica {
+    padding: 25px;
+    text-align: center;
+}
+
+.tarjeta-estadistica h2 {
+    font-size: 2.5rem;
+    margin: 10px 0;
+    font-weight: 700;
+    color: #111;
+}
+
+.tarjeta-estadistica p {
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.icon-blue { color: #1a73e8; font-size: 40px; }
+.icon-yellow { color: #fbbc05; font-size: 40px; }
+
+/* tarjeta con el resumen de numeros */
+.resumen-lista {
+    padding: 30px;
+}
+
+.resumen-lista h3 {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+}
+
+.fila-resumen {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: 14px;
+    color: #444;
+}
+
+.fila-resumen.borde-inferior {
+    border-bottom: 1px solid #fbfbfb;
+}
+
+.fila-resumen strong {
+    color: #111;
+    font-weight: 600;
+}
+
+/* boton verde para descargar el excel */
+.zona-boton-excel {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-excel {
+    background-color: #107c41;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-excel:hover {
+    background-color: #0a5c30;
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Contactos - Editar</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pagina_principal.css') }}">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+
+<body>
+
+    <div class="diseno-app">
+
+        <aside class="barra-lateral">
+            <div class="barra-superior">
+                <div class="marca-app">
+                    <span class="material-symbols-outlined logo">group</span>
+                    <div class="nombre-marca">
+                        <strong>Gestor de</strong><br>
+                        contactos
+                    </div>
+                </div>
+
+                <nav class="menu-navegacion">
+                    <a href="{{ url_for('principal') }}" class="opcion-menu">
+                        <span class="material-symbols-outlined">home</span>
+                        Inicio
+                    </a>
+                    <a href="{{ url_for('reportes') }}" class="opcion-menu">
+                        <span class="material-symbols-outlined">description</span>
+                        Reportes
+                    </a>
+                </nav>
+            </div>
+
+            <div class="barra-inferior">
+                <div class="perfil-usuario">
+                    <span class="material-symbols-outlined">account_circle</span>
+                    <span class="nombre-usuario">Kaelan Oconitrillo</span>
+                </div>
+                <a href="/login" class="enlace-salir">
+                    <span class="material-symbols-outlined">logout</span>
+                    Cerrar sesión
+                </a>
+            </div>
+        </aside>
+
+        <main class="contenido-principal">
+            <div class="contenedor-contenido">
+
+                <header class="encabezado-principal">
+                    <div class="grupo-titulo">
+                        <h1>Editar Contacto</h1>
+                        <p class="subtitulo">Modificando la información de: <strong>{{ contacto.nombre }}</strong></p>
+                    </div>
+                </header>
+
+                <div class="tarjeta-contactos">
+
+                    <div id="error-mensaje" class="caja-error" style="display: none;"></div>
+
+                    <form id="formulario-editar">
+
+                        <div class="grupo-formulario">
+                            <label>Nombre completo</label>
+                            <input type="text" name="nombre" value="{{ contacto.nombre }}" required
+                                placeholder="Ej. Ana Martinez">
+                        </div>
+
+                        <div class="fila-formulario">
+                            <div class="grupo-formulario flex-1">
+                                <label>Teléfono</label>
+                                <input type="tel" name="telefono" id="input-telefono" value="{{ contacto.telefono }}"
+                                    required>
+                            </div>
+                            <div class="grupo-formulario flex-1">
+                                <label>Grupo</label>
+                                <input type="text" name="grupo" value="{{ contacto.grupo if contacto.grupo else '' }}"
+                                    placeholder="Ej. Familia, Trabajo">
+                            </div>
+                        </div>
+
+                        <div class="grupo-formulario mb-20">
+                            <label>Correo electrónico</label>
+                            <input type="email" name="correo" value="{{ contacto.correo }}" required
+                                placeholder="ejemplo@correo.com">
+                        </div>
+                        <div class="grupo-formulario mb-20">
+                            <label>Dirección / Descripción</label>
+                            <input type="text" name="direccion"
+                                value="{{ contacto.descripcion if contacto.descripcion else '' }}"
+                                placeholder="Ej. Vive en San José centro, Estudiante...">
+                        </div>
+                        <div class="grupo-formulario mb-30">
+                            <label>Importancia</label>
+
+                            <input type="hidden" name="favorito" id="favorito-input"
+                                value="{{ 'true' if contacto.favorito else 'false' }}">
+
+                            <button type="button" id="btn-favorito"
+                                class="boton-accion favorito {% if contacto.favorito %}activo{% endif %}">
+                                <span class="material-symbols-outlined">star</span>
+                                <span id="btn-favorito-texto">
+                                    {{ 'Favorito' if contacto.favorito else 'Marcar como favorito' }}
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <a href="{{ url_for('principal') }}" class="btn-cancelar">Cancelar</a>
+                            <button type="submit" class="btn-guardar">Guardar cambios</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <div id="modal-confirmar-actualizar" class="modal-fondo">
+        <div class="modal-tarjeta">
+            <div class="modal-icono icono-advertencia">
+                <span class="material-symbols-outlined">help</span>
+            </div>
+            <h3 class="modal-titulo">¿Actualizar contacto?</h3>
+            <p class="modal-texto">
+                ¿Está seguro/a que desea actualizar la información del contacto? Esta acción no puede ser revertida.
+            </p>
+            <div class="modal-botones">
+                <button type="button" id="btn-modal-cancelar" class="btn-secundario">Cancelar</button>
+                <button type="button" id="btn-modal-actualizar" class="btn-primario">Actualizar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-exito-actualizar" class="modal-fondo">
+        <div class="modal-tarjeta">
+            <div class="modal-icono icono-exito">
+                <span class="material-symbols-outlined">check</span>
+            </div>
+            <h3 class="modal-titulo">¡Cambios actualizados!</h3>
+            <p class="modal-texto">La información del contacto ha sido modificada con éxito.</p>
+            <div class="modal-botones">
+                <button type="button" id="btn-modal-aceptar" class="btn-primario">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/editar.js') }}"></script>
+
+</body>
+
+</html>

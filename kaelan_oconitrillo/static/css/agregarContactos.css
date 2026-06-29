@@ -1,0 +1,169 @@
+/* Centra la tarjeta blanca en la pantalla */
+.contenedor-formulario-centrado {
+    background-color: #f1f5f9 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+/* Tarjeta blanca donde va el formulario */
+.tarjeta-contacto-nueva {
+    background: #ffffff;
+    width: 100%;
+    max-width: 800px;
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+/* Parte de arriba con el titulo y el boton de cerrar */
+.encabezado-formulario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.encabezado-formulario h2 {
+    font-size: 26px;
+    color: #1e293b;
+    margin: 0;
+    font-weight: 700;
+}
+
+.encabezado-formulario .boton-cerrar-x {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 32px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.encabezado-formulario .boton-cerrar-x:hover {
+    color: #1e293b;
+}
+
+/* Apila los campos uno debajo del otro */
+.formulario-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Pone dos campos lado a lado en la misma fila */
+.fila-formulario {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Cada campo con su etiqueta arriba */
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* El campo de nombre ocupa mas espacio que el de telefono */
+.flex-grande { flex: 1.5; }
+.flex-pequeno { flex: 1; }
+
+.grupo-input label {
+    font-size: 14px;
+    color: #475569;
+    font-weight: 600;
+    text-align: left;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #334155;
+    background-color: #fff;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Borde azul cuando el usuario hace clic en un campo */
+.grupo-input input:focus {
+    border-color: #0b57d0;
+    box-shadow: 0 0 0 2px rgba(11, 87, 208, 0.1);
+}
+
+/* Boton de estrella para marcar como favorito */
+.boton-favorito-formulario {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    width: max-content;
+}
+
+.boton-favorito-formulario .material-symbols-outlined {
+    color: #64748b;
+    font-variation-settings: 'FILL' 0, 'wght' 400;
+    font-size: 22px;
+}
+
+/* Parte de abajo con los botones cancelar y guardar */
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 25px;
+    width: 100%;
+}
+
+.btn-cancelar-form {
+    padding: 14px 32px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    background: #fff;
+    transition: background 0.2s;
+}
+
+.btn-cancelar-form:hover {
+    background-color: #f8fafc;
+}
+
+.btn-guardar-form {
+    padding: 14px 32px;
+    background: #0b57d0;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-guardar-form:hover {
+    background-color: #0045b5;
+}

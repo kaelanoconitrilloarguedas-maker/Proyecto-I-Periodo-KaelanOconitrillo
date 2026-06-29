@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Contactos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css')}}">
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Librería para alertas emergentes (SweetAlert2) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <div class="tarjeta-login">
+        <div class="encabezado">
+            <div class="avatar">
+                <i data-lucide="users"></i>
+            </div>
+            <h1>Gestor de contactos</h1>
+        </div>
+
+      <form method="POST" action="/login">
+
+        <div class="contenedor-input">
+            <i data-lucide="mail" class="icono"></i>
+            <input type="text" name="usuario" placeholder="Ingrese su correo electrónico:">
+        </div>
+
+        <div class="contenedor-input">
+            <i data-lucide="lock" class="icono"></i>
+            <input type="password" name="contrasena" placeholder="Ingrese su contraseña:">
+        </div>
+
+        <div class="contenedor-enlaces">
+            <a href="{{ url_for('recuperar')}}" class="enlace-azul">¿Olvidaste tu contraseña?</a>
+            <button type="submit" class="btn-ingresar">Ingresar</button>
+            <a href="{{ url_for('registro')}}" class="enlace-azul">¿No tienes cuenta?</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    {% if error %}
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: '¡Error de ingreso!',
+            text: '{{ error }}',
+            confirmButtonColor: '#3b82f6',
+            confirmButtonText: 'Entendido'
+        });
+    </script>
+    {% endif %}
+
+</body>
+</html>
